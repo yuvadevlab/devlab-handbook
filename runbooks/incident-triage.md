@@ -12,8 +12,8 @@ Use this runbook to diagnose and recover high-impact failures across the deploye
 - **Root Cause:** Old in-flight JWTs were signed with the previous RSA keypair, or JWKS cache is stale.
 - **Recovery:**
   1. Ensure `JWT_PREVIOUS_PUBLIC_KEY` in Cloud Run / GCP Secret Manager matches the prior public key so `GET /.well-known/jwks.json` serves both `kid`s.
-  2. Verify `GET https://devlab-portal-api-3vk6wlo5vq-as.a.run.app/.well-known/jwks.json` returns HTTP `200` with both keys.
-  3. Confirm Redis connectivity (`devlab-redis`) and `REDIS_KEY_PREFIX` (`dev:portal:` vs `prod:portal:`).
+  2. Verify `GET https://devlab-portal-api-293436328335.us-east1.run.app/.well-known/jwks.json` returns HTTP `200` with both keys.
+  3. Confirm Redis connectivity (`us-east-1` Upstash) and `REDIS_KEY_PREFIX` (`staging:portal:` vs `prod:portal:`).
 
 ---
 
