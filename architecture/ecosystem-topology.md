@@ -8,17 +8,17 @@ This document defines the canonical network topology, identity boundaries, data 
 
 ## 1. Canonical Port & Deployment Matrix
 
-| Service                        | Local Port | Staging (Vercel / Cloud Run `us-east1`)                     | Prod (Vercel / Cloud Run `us-east1`)                       | Database Provider & Name       |
-| :----------------------------- | :--------- | :---------------------------------------------------------- | :--------------------------------------------------------- | :----------------------------- |
-| **`devlab-portal` Web**        | `:3000`    | `portal-staging-yuvadevlab.vercel.app`                      | `portal-yuvadevlab.vercel.app`                             | —                              |
-| **`devlab-portal` API**        | `:4000`    | `devlab-portal-api-staging-293436328335.us-east1.run.app`   | `devlab-portal-api-293436328335.us-east1.run.app`          | Supabase Free (`devlab-portal-prod`) |
-| **`fin-ai` Web**               | `:3001`    | `fin-ai-staging-yuvadevlab.vercel.app`                      | `fin-ai-yuvadevlab.vercel.app`                             | —                              |
-| **`fin-ai` API**               | `:4001`    | `finai-api-staging-293436328335.us-east1.run.app`           | `finai-api-293436328335.us-east1.run.app`                  | Supabase Free (`fin-ai-prod`)  |
-| **`devlab-ai-studio` Web**     | `:3002`    | `ai-studio-staging-yuvadevlab.vercel.app`                   | `ai-studio-yuvadevlab.vercel.app`                          | —                              |
-| **`devlab-ai-studio` API**     | `:4002`    | `devlab-ai-studio-api-staging-293436328335.us-east1.run.app`| `devlab-ai-studio-api-293436328335.us-east1.run.app`       | Neon Free (`devlab_ai_studio`) |
-| **`devlab-ai-studio` Gateway** | `:8002`    | `devlab-ai-studio-gateway-staging-293436328335.us-east1.run.app` | `devlab-ai-studio-gateway-293436328335.us-east1.run.app` | —                              |
-| **`devlab-shared` UI Docs**    | `:3030`    | `ui-docs-staging-yuvadevlab.vercel.app`                     | `ui-docs-yuvadevlab.vercel.app`                            | —                              |
-| **`devlab-shared` Storybook**  | `:6005`    | `ui-storybook-staging-yuvadevlab.vercel.app`                | `ui-storybook-yuvadevlab.vercel.app`                       | —                              |
+| Service                        | Local Port | Staging (Vercel / Cloud Run `us-east1`)                          | Prod (Vercel / Cloud Run `us-east1`)                     | Database Provider & Name             |
+| :----------------------------- | :--------- | :--------------------------------------------------------------- | :------------------------------------------------------- | :----------------------------------- |
+| **`devlab-portal` Web**        | `:3000`    | `portal-staging-yuvadevlab.vercel.app`                           | `portal-yuvadevlab.vercel.app`                           | —                                    |
+| **`devlab-portal` API**        | `:4000`    | `devlab-portal-api-staging-293436328335.us-east1.run.app`        | `devlab-portal-api-293436328335.us-east1.run.app`        | Supabase Free (`devlab-portal-prod`) |
+| **`fin-ai` Web**               | `:3001`    | `fin-ai-staging-yuvadevlab.vercel.app`                           | `fin-ai-yuvadevlab.vercel.app`                           | —                                    |
+| **`fin-ai` API**               | `:4001`    | `finai-api-staging-293436328335.us-east1.run.app`                | `finai-api-293436328335.us-east1.run.app`                | Supabase Free (`fin-ai-prod`)        |
+| **`devlab-ai-studio` Web**     | `:3002`    | `ai-studio-staging-yuvadevlab.vercel.app`                        | `ai-studio-yuvadevlab.vercel.app`                        | —                                    |
+| **`devlab-ai-studio` API**     | `:4002`    | `devlab-ai-studio-api-staging-293436328335.us-east1.run.app`     | `devlab-ai-studio-api-293436328335.us-east1.run.app`     | Neon Free (`devlab_ai_studio`)       |
+| **`devlab-ai-studio` Gateway** | `:8002`    | `devlab-ai-studio-gateway-staging-293436328335.us-east1.run.app` | `devlab-ai-studio-gateway-293436328335.us-east1.run.app` | —                                    |
+| **`devlab-shared` UI Docs**    | `:3030`    | `ui-docs-staging-yuvadevlab.vercel.app`                          | `ui-docs-yuvadevlab.vercel.app`                          | —                                    |
+| **`devlab-shared` Storybook**  | `:6005`    | `ui-storybook-staging-yuvadevlab.vercel.app`                     | `ui-storybook-yuvadevlab.vercel.app`                     | —                                    |
 
 ---
 
