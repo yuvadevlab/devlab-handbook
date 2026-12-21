@@ -28,7 +28,7 @@
 ## 3. Commit & Attribution Standards
 
 - **Conventional Commits (`commitlint`):** All commits use `<type>(<scope>): <summary>` (for example, `docs(portal): add dual-lens feature specs` or `feat(auth): enforce PKCE verifier`).
-- **Standard Attribution:** All author and committer metadata across all repositories uses `Yuva DevLab <yuva.devlab@gmail.com>`.
+- **Standard Attribution:** All author and committer metadata across all repositories uses `Yuva DevLab <yuva.devlab@gmail.com>`. Do not add `@author` tags in source code file headers; keep attribution in git commit metadata, `package.json`, licenses, and top-level docs.
 - **Strict Explicit-Consent Policy:** Automated AI agents may write, format, and test code locally, but must **never** commit, push, or open PRs without explicit user instruction.
 
 ---
