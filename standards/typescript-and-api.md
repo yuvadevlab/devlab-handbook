@@ -32,3 +32,18 @@ These invariants apply across all TypeScript/Node.js/NestJS/Next.js repositories
 
 - **Rule:** Published `@yuva-devlab/*` packages in `devlab-shared` must **never** read `process.env` directly.
 - **Pattern:** Consumer apps pass URLs, `appId`, credentials, and endpoints explicitly via props or configuration objects; package-level defaults live in dedicated `*.constants.ts` files.
+
+---
+
+## 5. Dual Health-Check Pattern (Shallow vs. Deep)
+
+- **Routes:** Expose both `/health` and `/api/v1/health` (excluded from global API prefix and kill-switch middleware).
+- **Shallow (Default):** Perform zero database or downstream network calls (`checks.*: "skipped"`) to keep idle and container costs minimal.
+- **Deep (`?deep=true`):** Actively probe downstream dependencies (database, internal compute services) and return `status: "degraded"` when any dependency is unreachable.
+
+---
+
+## 6. Clean, Non-Obvious Comments
+
+- **Explain _Why_, Not _What_:** Write comments only for non-obvious invariants, edge cases, or external constraints. Avoid narrating architecture rules, folder roles, or self-evident code.
+- **Concise Contracts:** Rely on clear naming and concise JSDoc on public exports where it adds contract value.
