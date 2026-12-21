@@ -45,5 +45,5 @@ These invariants apply across all TypeScript/Node.js/NestJS/Next.js repositories
 
 ## 6. Clean, Non-Obvious Comments
 
-- **Explain *Why*, Not *What*:** Write comments only for non-obvious invariants, edge cases, or external constraints. Avoid narrating architecture rules, folder roles, or self-evident code.
+- **Explain _Why_, Not _What_:** Write comments only for non-obvious invariants, edge cases, or external constraints. Avoid narrating architecture rules, folder roles, or self-evident code.
 - **Concise Contracts:** Rely on clear naming and concise JSDoc on public exports where it adds contract value.
