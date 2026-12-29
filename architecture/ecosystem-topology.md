@@ -17,6 +17,9 @@ This document defines the canonical network topology, identity boundaries, data 
 | **`devlab-ai-studio` Web**     | `:3002`    | `ai-studio-staging-yuvadevlab.vercel.app`                        | `ai-studio-yuvadevlab.vercel.app`                        | —                                    |
 | **`devlab-ai-studio` API**     | `:4002`    | `devlab-ai-studio-api-staging-293436328335.us-east1.run.app`     | `devlab-ai-studio-api-293436328335.us-east1.run.app`     | Neon Free (`devlab_ai_studio`)       |
 | **`devlab-ai-studio` Gateway** | `:8002`    | `devlab-ai-studio-gateway-staging-293436328335.us-east1.run.app` | `devlab-ai-studio-gateway-293436328335.us-east1.run.app` | —                                    |
+| **`quant-ai` Web**             | `:3003`    | `quant-ai-staging-yuvadevlab.vercel.app`                         | `quant-ai-yuvadevlab.vercel.app`                         | —                                    |
+| **`quant-ai` API**             | `:4003`    | `quant-ai-api-staging-293436328335.us-east1.run.app`             | `quant-ai-api-293436328335.us-east1.run.app`             | Dedicated PostgreSQL                 |
+| **`quant-ai` Engine**          | `:8003`    | `quant-ai-engine-staging-293436328335.us-east1.run.app`          | `quant-ai-engine-293436328335.us-east1.run.app`          | —                                    |
 | **`devlab-shared` UI Docs**    | `:3030`    | `ui-docs-staging-yuvadevlab.vercel.app`                          | `ui-docs-yuvadevlab.vercel.app`                          | —                                    |
 | **`devlab-shared` Storybook**  | `:6005`    | `ui-storybook-staging-yuvadevlab.vercel.app`                     | `ui-storybook-yuvadevlab.vercel.app`                     | —                                    |
 
@@ -26,7 +29,7 @@ This document defines the canonical network topology, identity boundaries, data 
 
 - **Asymmetric RS256 Authority:** `devlab-portal` holds a persistent 2048-bit RSA private key (`JWT_PRIVATE_KEY`) and exposes public keys at `/.well-known/jwks.json` and `/.well-known/public.pem`.
 - **Zero-Downtime Key Rotation:** `JWT_PREVIOUS_PUBLIC_KEY` remains published in the JWKS set during rotation windows so downstream apps never reject valid in-flight tokens.
-- **Authorization Code + PKCE:** Downstream apps (`fin-ai`, `ai-studio`) redirect unauthenticated users to Portal `/login`, receive a single-use authorization code backed by Upstash Redis (`us-east-1`), and exchange it at `POST /oauth/token`.
+- **Authorization Code + PKCE:** Downstream apps (`fin-ai`, `ai-studio`, `quant-ai`) redirect unauthenticated users to Portal `/login`, receive a single-use authorization code backed by Upstash Redis (`us-east-1`), and exchange it at `POST /oauth/token`.
 - **Per-App Access Control:** Every JWT carries `role`, `tenant_id`, and `apps` (`UserAppAccess`). Downstream `PortalAuthGuard` verifies both the RS256 signature and that the caller's `apps` claim authorizes the target `APP_ID`. Unauthorized users receive `403` (`AccessDeniedScreen`).
 
 ---
