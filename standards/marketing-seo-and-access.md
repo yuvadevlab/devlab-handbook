@@ -45,12 +45,12 @@ src/app/
 
 Aligned with `@yuva-devlab/tokens` (`responsive-tokens.ts`):
 
-| Tier        | Width Range     | Preferred (`min-width`)      | Fallback (`max-width`)       |
-| :---------- | :-------------- | :--------------------------- | :--------------------------- |
-| Mobile      | `0 – 639px`     | Base styles (no media query) | `@media (max-width: 639px)`  |
-| Large Phone | `640 – 767px`   | `@media (min-width: 640px)`  | `@media (max-width: 767px)`  |
-| Tablet      | `768 – 1023px`  | `@media (min-width: 768px)`  | `@media (max-width: 1023px)` |
-| Desktop     | `1024px+`       | `@media (min-width: 1024px)` | —                            |
+| Tier        | Width Range    | Preferred (`min-width`)      | Fallback (`max-width`)       |
+| :---------- | :------------- | :--------------------------- | :--------------------------- |
+| Mobile      | `0 – 639px`    | Base styles (no media query) | `@media (max-width: 639px)`  |
+| Large Phone | `640 – 767px`  | `@media (min-width: 640px)`  | `@media (max-width: 767px)`  |
+| Tablet      | `768 – 1023px` | `@media (min-width: 768px)`  | `@media (max-width: 1023px)` |
+| Desktop     | `1024px+`      | `@media (min-width: 1024px)` | —                            |
 
 - Never use `@media (max-width: 768px)` for phone-only styles — it hits tablet portrait (`768px`). Use `max-width: 767px` (or `639px`).
 - Avoid ad-hoc off-grid breakpoints (`600px`, `680px`, `850px`, `860px`, `868px`, `900px`, `960px`, `1100px`).
@@ -60,6 +60,7 @@ Aligned with `@yuva-devlab/tokens` (`responsive-tokens.ts`):
 ## 4. SEO & `knowledg-ai` Crawl Readiness
 
 Every app ships:
+
 - Unique `<title>`, `description`, and canonical URL per `(marketing)` page.
 - Dynamic `opengraph-image.tsx`, `apple-icon.tsx`, `icon.svg`, `manifest.ts`, `robots.ts`, and `sitemap.ts` (auto-listing every public route).
 - Reusable `JsonLdScript` component emitting:
