@@ -10,7 +10,7 @@ This document defines the canonical network topology, identity boundaries, data 
 
 | Service                        | Local Port | Staging (Vercel / Cloud Run `us-east1`)                          | Prod (Vercel / Cloud Run `us-east1`)                     | Database Provider & Name             |
 | :----------------------------- | :--------- | :--------------------------------------------------------------- | :------------------------------------------------------- | :----------------------------------- |
-| **`yuvaraj-portfolio` Web**    | `:3000`    | `yuvaraj-portfolio-staging.vercel.app`                           | `yuvaraj-pattabi.vercel.app`                             | —                                    |
+| **`yuvaraj-portfolio` Web**    | `:3000`    | `yuvaraj-pattabi-staging.vercel.app`                             | `yuvaraj-pattabi.vercel.app`                             | —                                    |
 | **`devlab-portal` Web**        | `:3001`    | `portal-staging-yuvadevlab.vercel.app`                           | `portal-yuvadevlab.vercel.app`                           | —                                    |
 | **`devlab-portal` API**        | `:4001`    | `devlab-portal-api-staging-293436328335.us-east1.run.app`        | `devlab-portal-api-293436328335.us-east1.run.app`        | Supabase Free (`devlab-portal-prod`) |
 | **`fin-ai` Web**               | `:3003`    | `fin-ai-staging-yuvadevlab.vercel.app`                           | `fin-ai-yuvadevlab.vercel.app`                           | —                                    |
