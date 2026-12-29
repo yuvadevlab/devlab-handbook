@@ -72,7 +72,7 @@ Every app ships:
 
 ---
 
-## 5. Centralized Access / Demo Requests & Free Notifications
+## 5. Centralized Access / Demo Requests & Notifications
 
 - **Single database & API in `devlab-portal`:**
   - Prisma model: `AccessRequest` (`access_requests` table, status enum: `PENDING` | `APPROVED` | `REJECTED`).
@@ -81,9 +81,9 @@ Every app ships:
   - Public standalone page: `devlab-portal/request-access?app=<id>`.
   - Admin moderation view: `devlab-portal/access-requests`.
 - **Spoke app integration:** Link to `${PORTAL_WEB_URL}/request-access?app=<app-id>`, or proxy a local modal (like `fin-ai`) directly to Portal's `POST /api/v1/access-requests`. Never persist requests to local JSON files.
-- **Free-tier-only notifications (`NotificationsModule` in `devlab-portal`):**
-  - Outbound email via Resend REST API (`RESEND_API_KEY`, `EMAIL_FROM`, free 3,000/mo, zero extra SDK deps).
-  - Admin alert email to `ADMIN_NOTIFICATION_EMAIL` (default `yuva.devlab@gmail.com`) + optional free Discord webhook (`DISCORD_WEBHOOK_URL`).
+- **Notifications (`NotificationsModule` in `devlab-portal`):**
+  - Outbound email via Resend REST API (`https://api.resend.com/emails` using `RESEND_API_KEY` and `EMAIL_FROM`, defaulting to `DevLab Portal <onboarding@resend.dev>`, zero extra SDK deps).
+  - Admin alert email to `ADMIN_NOTIFICATION_EMAIL` (default `yuva.devlab@gmail.com`) + optional Discord webhook (`DISCORD_WEBHOOK_URL`).
   - Gracefully logs when provider env vars are unset.
 
 ---
