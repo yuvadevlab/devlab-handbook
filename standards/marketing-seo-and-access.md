@@ -82,7 +82,7 @@ Every app ships:
   - Admin moderation view: `devlab-portal/access-requests`.
 - **Spoke app integration:** Link to `${PORTAL_WEB_URL}/request-access?app=<app-id>`, or proxy a local modal (like `fin-ai`) directly to Portal's `POST /api/v1/access-requests`. Never persist requests to local JSON files.
 - **Notifications (`NotificationsModule` in `devlab-portal`):**
-  - Outbound email via Resend REST API (`RESEND_API_KEY`, `EMAIL_FROM`, zero extra SDK deps).
+  - Outbound email via Resend REST API (`https://api.resend.com/emails` using `RESEND_API_KEY` and `EMAIL_FROM`, defaulting to `DevLab Portal <onboarding@resend.dev>`, zero extra SDK deps).
   - Admin alert email to `ADMIN_NOTIFICATION_EMAIL` (default `yuva.devlab@gmail.com`) + optional Discord webhook (`DISCORD_WEBHOOK_URL`).
   - Gracefully logs when provider env vars are unset.
 
