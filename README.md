@@ -26,6 +26,7 @@ Modeled after Google's `eng-practices` and `g3doc` standards, this repository is
 | **Architecture** | [`architecture/ecosystem-topology.md`](architecture/ecosystem-topology.md)           | Cross-service SSO, AI Gateway routing, database isolation, and Redis key-prefix topology            |
 | **Standards**    | [`standards/typescript-and-api.md`](standards/typescript-and-api.md)                 | Modularity (`<250` lines), enums over raw unions, centralized URL keys, and `process.env` isolation |
 | **Standards**    | [`standards/frontend-and-css.md`](standards/frontend-and-css.md)                     | W3C Cascade Layers (`@layer dl-*`), `@yuva-devlab/tokens`, 90/10 styling, and centralized UI copy   |
+| **Standards**    | [`standards/marketing-seo-and-access.md`](standards/marketing-seo-and-access.md)     | Landing pages, route groups, breakpoints, SEO/`/llms.txt`, access requests, and safe DB migrations  |
 | **Standards**    | [`standards/documentation-standard.md`](standards/documentation-standard.md)         | Google `g3doc` + Dual-Lens feature spec standard (User Perspective + Technical Perspective)         |
 | **Processes**    | [`processes/git-ci-and-releases.md`](processes/git-ci-and-releases.md)               | Branching (`dev` → `main`), Conventional Commits, `commitlint`, and Changesets workflow             |
 | **Runbooks**     | [`runbooks/incident-triage.md`](runbooks/incident-triage.md)                         | Production incident & recovery playbooks (JWKS rotation, kill-switch, Gateway, Changesets)          |
