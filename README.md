@@ -11,11 +11,11 @@ Modeled after Google's `eng-practices` and `g3doc` standards, this repository is
 
 | Repository                                                               | Role                                                                                          | Local Ports                             | Live Environments                                                                                            | Dual-Lens Specs                                                                              |
 | :----------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- | :-------------------------------------- | :----------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
-| **[`devlab-portal`](https://github.com/yuvadevlab/devlab-portal)**       | RS256 OIDC/JWKS Authority, Tenant RBAC, App Registry & M2M API Keys                           | Web `:3000` · API `:4000`               | [Staging](https://portal-staging-yuvadevlab.vercel.app) · [Prod](https://portal-yuvadevlab.vercel.app)       | [Features](https://github.com/yuvadevlab/devlab-portal/blob/main/docs/features/README.md)    |
+| **[`devlab-portal`](https://github.com/yuvadevlab/devlab-portal)**       | RS256 OIDC/JWKS Authority, Tenant RBAC, App Registry & M2M API Keys                           | Web `:3001` · API `:4001`               | [Staging](https://portal-staging-yuvadevlab.vercel.app) · [Prod](https://portal-yuvadevlab.vercel.app)       | [Features](https://github.com/yuvadevlab/devlab-portal/blob/main/docs/features/README.md)    |
 | **[`devlab-ai-studio`](https://github.com/yuvadevlab/devlab-ai-studio)** | Unified AI Gateway, Multi-Provider Router, Agent Profiles & Cost Telemetry                    | Web `:3002` · API `:4002` · GW `:8002`  | [Staging](https://ai-studio-staging-yuvadevlab.vercel.app) · [Prod](https://ai-studio-yuvadevlab.vercel.app) | [Features](https://github.com/yuvadevlab/devlab-ai-studio/blob/main/docs/features/README.md) |
-| **[`fin-ai`](https://github.com/yuvadevlab/fin-ai)**                     | AI Financial Intelligence, Ledger, Budgets, Goals, Investments & MCP Advisor                  | Web `:3001` · API `:4001`               | [Staging](https://fin-ai-staging-yuvadevlab.vercel.app) · [Prod](https://fin-ai-yuvadevlab.vercel.app)       | [Features](https://github.com/yuvadevlab/fin-ai/blob/main/docs/features/README.md)           |
-| **[`quant-ai`](https://github.com/yuvadevlab/quant-ai)**                 | Indian Market Research, Black-76 Options, Strategy Lab & Prediction Tracker                   | Web `:3003` · API `:4003` · Eng `:8003` | [Staging](https://quant-ai-staging-yuvadevlab.vercel.app) · [Prod](https://quant-ai-yuvadevlab.vercel.app)   | —                                                                                            |
-| **[`devlab-shared`](https://github.com/yuvadevlab/devlab-shared)**       | `@yuva-devlab/*` SDKs (`auth-client`, `auth-server`, `devlab-auth` Py, `ui`, `tokens`, `cli`) | UI Docs `:3030` · Storybook `:6005`     | [UI Docs](https://ui-docs-yuvadevlab.vercel.app) · [Storybook](https://ui-storybook-yuvadevlab.vercel.app)   | [Architecture](https://github.com/yuvadevlab/devlab-shared/blob/main/docs/architecture.md)   |
+| **[`fin-ai`](https://github.com/yuvadevlab/fin-ai)**                     | AI Financial Intelligence, Ledger, Budgets, Goals, Investments & MCP Advisor                  | Web `:3003` · API `:4003`               | [Staging](https://fin-ai-staging-yuvadevlab.vercel.app) · [Prod](https://fin-ai-yuvadevlab.vercel.app)       | [Features](https://github.com/yuvadevlab/fin-ai/blob/main/docs/features/README.md)           |
+| **[`quant-ai`](https://github.com/yuvadevlab/quant-ai)**                 | Indian Market Research, Black-76 Options, Strategy Lab & Prediction Tracker                   | Web `:3004` · API `:4004` · Eng `:8004` | [Staging](https://quant-ai-staging-yuvadevlab.vercel.app) · [Prod](https://quant-ai-yuvadevlab.vercel.app)   | —                                                                                            |
+| **[`devlab-shared`](https://github.com/yuvadevlab/devlab-shared)**       | `@yuva-devlab/*` SDKs (`auth-client`, `auth-server`, `devlab-auth` Py, `ui`, `tokens`, `cli`) | UI Docs `:3050` · Storybook `:6050`     | [UI Docs](https://ui-docs-yuvadevlab.vercel.app) · [Storybook](https://ui-storybook-yuvadevlab.vercel.app)   | [Architecture](https://github.com/yuvadevlab/devlab-shared/blob/main/docs/architecture.md)   |
 | **[`.github`](https://github.com/yuvadevlab/.github)**                   | Org Profile, Reusable CI/CD Workflows & Community Health Defaults                             | CI/CD Engine                            | —                                                                                                            | [Profile](https://github.com/yuvadevlab/.github/blob/main/profile/README.md)                 |
 
 ---
@@ -40,16 +40,16 @@ Modeled after Google's `eng-practices` and `g3doc` standards, this repository is
 
 ```mermaid
 graph LR
-    User["End Users & Operators"] -->|HTTPS| PortalWeb["Portal Web (:3000)"]
-    User -->|HTTPS| FinWeb["FinAI Web (:3001)"]
+    User["End Users & Operators"] -->|HTTPS| PortalWeb["Portal Web (:3001)"]
+    User -->|HTTPS| FinWeb["FinAI Web (:3003)"]
     User -->|HTTPS| StudioWeb["AI Studio Web (:3002)"]
-    User -->|HTTPS| QuantWeb["QuantAI Web (:3003)"]
+    User -->|HTTPS| QuantWeb["QuantAI Web (:3004)"]
 
-    PortalWeb --> PortalAPI["Portal API (:4000)<br/>RS256 JWKS + RBAC"]
-    FinWeb --> FinAPI["FinAI API (:4001)"]
+    PortalWeb --> PortalAPI["Portal API (:4001)<br/>RS256 JWKS + RBAC"]
+    FinWeb --> FinAPI["FinAI API (:4003)"]
     StudioWeb --> StudioAPI["AI Studio API (:4002)"]
-    QuantWeb --> QuantAPI["QuantAI API (:4003)"]
-    QuantAPI --> QuantEngine["QuantAI Engine (:8003)"]
+    QuantWeb --> QuantAPI["QuantAI API (:4004)"]
+    QuantAPI --> QuantEngine["QuantAI Engine (:8004)"]
 
     FinAPI -.->|Verify RS256 JWKS| PortalAPI
     StudioAPI -.->|Verify RS256 JWKS| PortalAPI
