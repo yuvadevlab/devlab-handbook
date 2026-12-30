@@ -13,11 +13,11 @@ This document defines the canonical network topology, identity boundaries, data 
 | **`yuvaraj-portfolio` Web**    | `:3000`    | `yuvaraj-pattabi-staging.vercel.app`                             | `yuvaraj-pattabi.vercel.app`                             | —                         |
 | **`devlab-portal` Web**        | `:3001`    | `portal-staging-yuvadevlab.vercel.app`                           | `portal-yuvadevlab.vercel.app`                           | —                         |
 | **`devlab-portal` API**        | `:4001`    | `devlab-portal-api-staging-293436328335.us-east1.run.app`        | `devlab-portal-api-293436328335.us-east1.run.app`        | Neon (`devlab_portal`)    |
-| **`fin-ai` Web**               | `:3003`    | `fin-ai-staging-yuvadevlab.vercel.app`                           | `fin-ai-yuvadevlab.vercel.app`                           | —                         |
-| **`fin-ai` API**               | `:4003`    | `fin-ai-api-staging-293436328335.us-east1.run.app`               | `fin-ai-api-293436328335.us-east1.run.app`               | Neon (`fin_ai`)           |
 | **`devlab-ai-studio` Web**     | `:3002`    | `ai-studio-staging-yuvadevlab.vercel.app`                        | `ai-studio-yuvadevlab.vercel.app`                        | —                         |
 | **`devlab-ai-studio` API**     | `:4002`    | `devlab-ai-studio-api-staging-293436328335.us-east1.run.app`     | `devlab-ai-studio-api-293436328335.us-east1.run.app`     | Neon (`devlab_ai_studio`) |
 | **`devlab-ai-studio` Gateway** | `:8002`    | `devlab-ai-studio-gateway-staging-293436328335.us-east1.run.app` | `devlab-ai-studio-gateway-293436328335.us-east1.run.app` | —                         |
+| **`fin-ai` Web**               | `:3003`    | `fin-ai-staging-yuvadevlab.vercel.app`                           | `fin-ai-yuvadevlab.vercel.app`                           | —                         |
+| **`fin-ai` API**               | `:4003`    | `fin-ai-api-staging-293436328335.us-east1.run.app`               | `fin-ai-api-293436328335.us-east1.run.app`               | Neon (`fin_ai`)           |
 | **`quant-ai` Web**             | `:3004`    | `quant-ai-staging-yuvadevlab.vercel.app`                         | `quant-ai-yuvadevlab.vercel.app`                         | —                         |
 | **`quant-ai` API**             | `:4004`    | `quant-ai-api-staging-293436328335.us-east1.run.app`             | `quant-ai-api-293436328335.us-east1.run.app`             | Neon (`quant_ai`)         |
 | **`quant-ai` Engine**          | `:8004`    | `quant-ai-engine-staging-293436328335.us-east1.run.app`          | `quant-ai-engine-293436328335.us-east1.run.app`          | —                         |
