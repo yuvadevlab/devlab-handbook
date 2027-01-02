@@ -1,6 +1,6 @@
 # Marketing, SEO, Access Requests & Safe Migrations Standard
 
-> **Scope:** All deployed Yuva DevLab applications (`devlab-portal`, `devlab-ai-studio`, `fin-ai`, `quant-ai`, and future apps such as `knowledg-ai`, `incident-ai`, and `orchestr-ai`).  
+> **Scope:** All deployed Yuva DevLab applications (`devlab-portal`, `devlab-ai-studio`, `fin-ai`, `quant-ai`, and future ecosystem apps).  
 > **Maintainer:** `yuva.devlab@gmail.com`
 
 This standard keeps every public landing page, documentation route, SEO artifact, access request workflow, and database migration rollout uniform across the ecosystem.
@@ -36,7 +36,7 @@ src/app/
   opengraph-image.tsx
   apple-icon.tsx
   icon.svg
-  llms.txt/route.ts  # Curated crawl manifest for AI search & knowledg-ai
+  llms.txt/route.ts  # Curated crawl manifest for AI search & LLM ingestion
 ```
 
 ---
@@ -57,7 +57,7 @@ Aligned with `@yuva-devlab/tokens` (`responsive-tokens.ts`):
 
 ---
 
-## 4. SEO & `knowledg-ai` Crawl Readiness
+## 4. SEO & LLM Crawl Readiness
 
 Every app ships:
 
@@ -66,7 +66,7 @@ Every app ships:
 - Reusable `JsonLdScript` component emitting:
   - Home: `Organization` + `WebSite` + `SoftwareApplication` + `FAQPage`
   - Docs/feature/legal pages: `BreadcrumbList` + `TechArticle`
-- **`/llms.txt` route** summarizing every public page, doc, feature guide, and policy URL so future `knowledg-ai` crawling and AI search engines can ingest grounded content cleanly.
+- **`/llms.txt` route** summarizing every public page, doc, feature guide, and policy URL so AI search engines and knowledge crawlers can ingest grounded content cleanly.
 - Strict semantic HTML (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `h1` → `h2` → `h3`) and self-contained rendered copy.
 - **Zero hardcoded UI strings** — all labels, metadata, FAQs, and doc tables live in centralized UI copy catalogs (`lib/ui-copy/` or `constants/`).
 

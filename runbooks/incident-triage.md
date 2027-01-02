@@ -8,7 +8,7 @@ Use this runbook to diagnose and recover high-impact failures across the deploye
 
 ## 1. `devlab-portal` — RS256 JWKS Rotation & Auth Failures
 
-- **Symptom:** Downstream apps (`fin-ai`, `ai-studio`) return `401 Unauthorized` right after key rotation.
+- **Symptom:** Downstream apps (`fin-ai`, `quant-ai`, `ai-studio`) return `401 Unauthorized` right after key rotation.
 - **Root Cause:** Old in-flight JWTs were signed with the previous RSA keypair, or JWKS cache is stale.
 - **Recovery:**
   1. Ensure `JWT_PREVIOUS_PUBLIC_KEY` in Cloud Run / GCP Secret Manager matches the prior public key so `GET /.well-known/jwks.json` serves both `kid`s.
@@ -19,7 +19,7 @@ Use this runbook to diagnose and recover high-impact failures across the deploye
 
 ## 2. `devlab-portal` — Emergency App Kill-Switch (`MAINTENANCE`)
 
-- **Symptom:** Need to immediately halt end-user access to a downstream app (`fin-ai` or `ai-studio`).
+- **Symptom:** Need to immediately halt end-user access to a downstream app (`fin-ai`, `quant-ai`, or `ai-studio`).
 - **Action:**
   1. Open Portal `/apps` → toggle the target app's Kill-Switch (`PATCH /api/v1/apps/:id/status`) to `MAINTENANCE`.
   2. Downstream apps polling `GET /api/v1/platform/apps/:appId/status` render their Maintenance screen immediately.
